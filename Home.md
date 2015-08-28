@@ -10,14 +10,10 @@ Once registered in a Web App, the HTTP module will capture all requests and chec
 
 * Add DLL assembly to bin directory of WCF application (f.e. c:\inetpub\wwwroot\sealsigndssservice\bin)
 * Add LDAP bind path as an App Setting:
-
-* LDAPServer: Server LDAP path
-
-* LDAPServiceUser: Server LDAP service user, used to find the DN 
-
-* LDAPServicePassword:  Server LDAP service password
-
-** LDAPLogFile: (Optional) Log file path
+    * LDAPServer: Server LDAP path
+    * LDAPServiceUser: Server LDAP service user, used to find the DN 
+    * LDAPServicePassword:  Server LDAP service password
+    * LDAPLogFile: (Optional) Log file path
 
     <appSettings>
         <add key="LDAPServer" value="LDAP://dc.domain.local"/>
@@ -30,24 +26,24 @@ Once registered in a Web App, the HTTP module will capture all requests and chec
 * Register the HTTP module in web.config:
 
     <system.webServer>
-    <validation validateIntegratedModeConfiguration="false" />
-    <modules>
-    <add name="LDAPHttpModule" type="SealSignDSSLibrary.LDAPHttpModule, SealSignDSSLDAPModule"/>
+        <validation validateIntegratedModeConfiguration="false" />
+        <modules>
+            <add name="LDAPHttpModule" type="SealSignDSSLibrary.LDAPHttpModule, SealSignDSSLDAPModule"/>
 
 * Register the authorization module in web.config:
 
-<behaviors>
-<serviceBehaviors>
-<behavior name="LDAPTest.Service1Behavior">
-<serviceMetadata httpGetEnabled="true" />
-<serviceDebug includeExceptionDetailInFaults="false" />
-<serviceAuthorization>
-<authorizationPolicies>
-<add policyType="SealSignDSSLibrary.HttpContextAuthorizationPolicy, SealSignDSSLDAPModule" />
-</authorizationPolicies>
-</serviceAuthorization>
-</behavior>
-</serviceBehaviors>
-</behaviors>
-<serviceHostingEnvironment aspNetCompatibilityEnabled="true" />
+    <behaviors>
+        <serviceBehaviors>
+            <behavior name="LDAPTest.Service1Behavior">
+                <serviceMetadata httpGetEnabled="true" />
+                <serviceDebug includeExceptionDetailInFaults="false" />
+                <serviceAuthorization>
+                    <authorizationPolicies>
+                        <add policyType="SealSignDSSLibrary.HttpContextAuthorizationPolicy, SealSignDSSLDAPModule" />
+                    </authorizationPolicies>
+                </serviceAuthorization>
+            </behavior>
+        </serviceBehaviors>
+    </behaviors>
+    <serviceHostingEnvironment aspNetCompatibilityEnabled="true" />
 </system.serviceModel>
