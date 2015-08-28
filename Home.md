@@ -1,12 +1,12 @@
-h1. SealSign - SealSignDSSLDAPModule
+# SealSign - SealSignDSSLDAPModule
 
 HTTP LDAP Authentication module for SealSign
 
-h2. Overview
+## Overview
 
 Once registered in a Web App, the HTTP module will capture all requests and check the authentication header for basic credentials. If present, it will authenticate the credentials against the LDAP configured. If not, a 401 response will be sent back to client. The authenticated account will be added to the IIS security context and WCF context through PrimaryIdentity for further processing.
 
-h2. Use
+## Use
 
 * Add DLL assembly to bin directory of WCF application (f.e. c:\inetpub\wwwroot\sealsigndssservice\bin)
 * Add LDAP bind path as an App Setting:
