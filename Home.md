@@ -10,10 +10,10 @@ Once registered in a Web App, the HTTP module will capture all requests and chec
 
 * Add DLL assembly to bin directory of WCF application (f.e. c:\inetpub\wwwroot\sealsigndssservice\bin)
 * Add LDAP bind path as an App Setting:
-> * LDAPServer: Server LDAP path
-> * LDAPServiceUser: Server LDAP service user, used to find the DN 
-> * LDAPServicePassword:  Server LDAP service password
-> * LDAPLogFile: (Optional) Log file path
+** LDAPServer: Server LDAP path
+** LDAPServiceUser: Server LDAP service user, used to find the DN 
+** LDAPServicePassword:  Server LDAP service password
+** LDAPLogFile: (Optional) Log file path
 
 > @<appSettings>
 > <add key="LDAPServer" value="LDAP://dc.domain.local"/>
